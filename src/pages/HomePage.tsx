@@ -1,14 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import { profile } from '../data/profile';
-import { projects } from '../data/projects';
 import { itcC506Course } from '../data/itcC506';
 import { SectionDivider } from '../components/ui/SectionDivider';
-import { ProjectCard } from '../components/ui/ProjectCard';
 
 export function HomePage() {
-  const featuredProjects = projects.filter((p) => p.featured);
-
   return (
     <div className="space-y-14">
       {/* Hero section inspired by Bryl Lim's monochrome developer portfolio */}
@@ -90,7 +86,7 @@ export function HomePage() {
               ITC-C506
             </span>
             <span className="uppercase tracking-[0.12em] text-zinc-400">
-              Predictive Modeling · Course Hub
+              Predictive Modeling · Research Article
             </span>
           </div>
 
@@ -98,9 +94,9 @@ export function HomePage() {
             {itcC506Course.article.title}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-            Explore my dedicated ITC-C506 workspace containing course objectives, syllabus
-            modules, laboratory records, reflections, artifacts, and my research synthesis on
-            real-time predictive modeling and operational resilience.
+            A research-backed synthesis examining how enterprises integrate predictive models
+            into operations for real-time decision-making and operational resilience, drawing
+            on verified 2023–2024 peer-reviewed studies.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-5 font-mono text-xs">
@@ -109,39 +105,10 @@ export function HomePage() {
               className="inline-flex items-center gap-1.5 text-zinc-100 transition-colors hover:text-white"
             >
               <BookOpen size={14} strokeWidth={1.6} aria-hidden="true" />
-              <span>Open ITC-C506 Course Page</span>
-              <ArrowRight size={13} strokeWidth={1.6} aria-hidden="true" />
-            </Link>
-            <Link
-              to="/itc-c506#article"
-              className="inline-flex items-center gap-1 text-zinc-400 transition-colors hover:text-white"
-            >
-              <span>Read 2026 Research Article</span>
+              <span>Read Article</span>
               <ArrowRight size={13} strokeWidth={1.6} aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Featured Projects & Artifacts */}
-      <section aria-label="Featured work">
-        <div className="mb-6 flex items-baseline justify-between border-b border-zinc-800/80 pb-2.5">
-          <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-300">
-            Featured Work
-          </h2>
-          <Link
-            to="/projects"
-            className="inline-flex items-center gap-1 font-mono text-xs text-zinc-400 transition-colors hover:text-white"
-          >
-            <span>all projects</span>
-            <ArrowRight size={12} strokeWidth={1.6} aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="space-y-4">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
         </div>
       </section>
     </div>

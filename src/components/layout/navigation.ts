@@ -2,7 +2,6 @@ import {
   Home,
   User,
   GraduationCap,
-  FolderGit2,
   LineChart,
   Award,
   Mail,
@@ -40,13 +39,6 @@ export const navItems: NavItem[] = [
     icon: GraduationCap,
     group: 'primary',
     pageTitle: 'Academic Journey — John Mark Abringe',
-  },
-  {
-    label: 'Projects & Artifacts',
-    to: '/projects',
-    icon: FolderGit2,
-    group: 'primary',
-    pageTitle: 'Projects & Artifacts — John Mark Abringe',
   },
   {
     label: 'ITC-C506',
